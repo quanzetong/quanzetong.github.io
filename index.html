@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="dark">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -41,29 +41,29 @@
     .aurora-blob {
       position: absolute;
       border-radius: 50%;
-      opacity: 0.8;
+      opacity: 0.92;
       transition: transform 0.2s linear, filter 0.2s linear;
       will-change: transform, filter;
     }
     .aurora-1 {
       width: 70vw; height: 70vw;
-      background: radial-gradient(circle, #ffb3c6 0%, transparent 70%);
+      background: radial-gradient(circle, #ff9db8 0%, transparent 70%);
       top: -20vh; left: -10vw;
-      filter: blur(90px);
+      filter: blur(75px);
       animation: float1 18s ease-in-out infinite alternate;
     }
     .aurora-2 {
       width: 80vw; height: 80vw;
-      background: radial-gradient(circle, #a2d2ff 0%, transparent 70%);
+      background: radial-gradient(circle, #8cc4ff 0%, transparent 70%);
       bottom: -30vh; right: -10vw;
-      filter: blur(110px);
+      filter: blur(85px);
       animation: float2 22s ease-in-out infinite alternate;
     }
     .aurora-3 {
       width: 60vw; height: 60vw;
-      background: radial-gradient(circle, #e2cbf7 0%, transparent 70%);
+      background: radial-gradient(circle, #d4b5f7 0%, transparent 70%);
       top: 30vh; left: 40vw;
-      filter: blur(100px);
+      filter: blur(80px);
       animation: float3 25s ease-in-out infinite alternate;
     }
 
@@ -73,14 +73,14 @@
 
     .aurora-glass-layer {
       position: fixed; inset: 0; z-index: -4;
-      backdrop-filter: blur(60px) saturate(120%);
-      -webkit-backdrop-filter: blur(60px) saturate(120%);
+      backdrop-filter: blur(40px) saturate(160%);
+      -webkit-backdrop-filter: blur(40px) saturate(160%);
       pointer-events: none;
     }
 
     .bg-grid {
       position: fixed; inset: 0; pointer-events: none;
-      background-image: radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px);
       background-size: 24px 24px; z-index: -3;
     }
 
@@ -90,7 +90,7 @@
     #bg-canvas {
       position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
       z-index: -2; pointer-events: none;
-      mix-blend-mode: overlay;
+      mix-blend-mode: multiply;
     }
 
     /* =========================================
@@ -402,7 +402,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 </head>
@@ -410,54 +410,51 @@
 
 <body class="lang-cn">
 
-  <!-- 极简高级首屏 -->
-  <section id="hero-page" class="w-full h-[100vh] flex flex-col items-center justify-center relative z-[100] bg-[#030305] overflow-hidden">
-      
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] md:w-[60vw] md:h-[60vw] bg-blue-500/10 rounded-full blur-[100px] pointer-events-none z-0 hero-parallax-bg"></div>
-      <div class="absolute top-1/3 right-1/4 -translate-y-1/2 w-[50vw] h-[50vw] bg-indigo-500/10 rounded-full blur-[120px] pointer-events-none z-0 hero-parallax-bg"></div>
+  <!-- 精致玻璃拟态首屏 -->
+  <section id="hero-page" class="w-full h-[100vh] flex flex-col relative z-[100] overflow-hidden" style="background:linear-gradient(135deg,#FDFBF8 0%,#F4EEE5 45%,#E9EFF5 100%);">
+      <div class="absolute pointer-events-none" style="top:-12%; left:-8%; width:55vw; height:55vw; border-radius:50%; background:radial-gradient(circle, rgba(216,188,140,0.28), transparent 65%); filter:blur(80px);"></div>
+      <div class="absolute pointer-events-none" style="bottom:-18%; right:-6%; width:55vw; height:55vw; border-radius:50%; background:radial-gradient(circle, rgba(158,178,200,0.28), transparent 65%); filter:blur(85px);"></div>
 
-      <!-- 首屏独立的粒子 Canvas -->
-      <canvas id="hero-canvas" class="absolute inset-0 w-full h-full z-0 pointer-events-none opacity-100" style="mix-blend-mode: screen;"></canvas>
-
-      <div id="hero-content" class="relative z-10 flex flex-col items-center text-center px-4 w-full">
-          
-          <div class="hero-stagger mb-6 md:mb-8 w-full flex justify-center overflow-visible">
-              <h1 class="font-['Great_Vibes'] text-[6rem] md:text-[10rem] lg:text-[13rem] leading-[1.3] py-8 px-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-300 drop-shadow-[0_10px_30px_rgba(59,130,246,0.3)] select-none">
-                  Welcome
-              </h1>
-          </div>
-          
-          <h2 class="hero-stagger text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-100 tracking-widest mb-10 md:mb-12 font-['Inter'] uppercase drop-shadow-sm">
-              <span class="lang-cn" style="font-family: 'STXingkai', 'Xingkai SC', 'STKaiti', 'KaiTi', serif; font-weight: normal; letter-spacing: 0.1em; font-size: 1.2em;">全泽同</span>
-              <span class="lang-en" style="letter-spacing: 0.1em;">Jayden Quan</span>
-          </h2>
-          
-          <div class="hero-stagger flex flex-col items-center gap-7 md:gap-9">
-              <div class="px-8 py-4 bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl shadow-md text-gray-300 text-sm md:text-base font-bold tracking-widest flex flex-col items-center gap-2" style="font-family: 'Playfair Display', 'STKaiti', 'KaiTi', serif; font-style: italic;">
-                  <span class="lang-cn">硕士：华中科技大学 • 会计学</span>
-                  <span class="lang-en">Master: Huazhong University of Science and Technology • Accounting</span>
-                  <div class="w-3/4 h-[1px] bg-white/20 my-0.5"></div>
-                  <span class="lang-cn">本科：中南财经政法大学 • 会计学</span>
-                  <span class="lang-en">Bachelor: Zhongnan University of Economics and Law • Accounting</span>
-              </div>
-
-              <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6 text-[0.95rem] md:text-[1.1rem] font-bold text-gray-200 tracking-widest">
-                  <span class="px-2 relative group"><span class="lang-cn">专业财务基础</span><span class="lang-en">Solid Finance Roots</span><div class="absolute -bottom-1.5 left-0 w-full h-[2px] bg-blue-500/50 scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div></span>
-                  <span class="text-gray-700 hidden md:block">/</span>
-                  <span class="px-2 relative group"><span class="lang-cn">数据分析处理</span><span class="lang-en">Data Analysis</span><div class="absolute -bottom-1.5 left-0 w-full h-[2px] bg-purple-500/50 scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div></span>
-                  <span class="text-gray-700 hidden md:block">/</span>
-                  <span class="px-2 relative group"><span class="lang-cn">新质技术赋能</span><span class="lang-en">Tech Empowerment</span><div class="absolute -bottom-1.5 left-0 w-full h-[2px] bg-indigo-500/50 scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div></span>
-              </div>
-          </div>
+      <canvas id="hero-canvas" class="hidden" style="display:none;"></canvas>
+      <div class="w-full max-w-5xl mx-auto px-8 md:px-12 pt-9 md:pt-11 relative z-10 hero-stagger">
+        <div class="flex items-center justify-between pb-4" style="border-bottom:1px solid rgba(120,105,80,0.18);">
+          <span class="text-[0.6rem] md:text-[0.68rem] tracking-[0.34em] uppercase" style="color:#8A7E6A; font-family:'Inter',sans-serif;">Quan Zetong · <span class="lang-cn">个人档案</span><span class="lang-en">Profile</span></span>
+        </div>
       </div>
 
-      <!-- 滚动指示器 -->
-      <div id="hero-scroll" class="hero-stagger absolute bottom-8 flex flex-col items-center cursor-pointer z-10" onclick="window.scrollTo({top: window.innerHeight, behavior: 'smooth'})">
-          <div class="animate-bounce flex flex-col items-center">
-              <span class="text-[0.75rem] font-bold tracking-[0.3em] uppercase text-gray-400 mb-2 lang-cn">向下滚动</span>
-              <span class="text-[0.75rem] font-bold tracking-[0.3em] uppercase text-gray-400 mb-2 lang-en">Scroll</span>
-              <div class="w-[2px] h-12 bg-gradient-to-b from-gray-400 to-transparent"></div>
+      <div id="hero-content" class="flex-1 relative z-10 flex items-center justify-center px-6 w-full">
+        <div class="w-full max-w-3xl text-center px-8 md:px-14 py-10 md:py-14 hero-stagger" style="background:rgba(255,255,255,0.5); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); border:1px solid rgba(255,255,255,0.75); border-radius:26px; box-shadow:0 24px 70px rgba(150,128,96,0.16), inset 0 1px 0 rgba(255,255,255,0.9);">
+          <p class="text-[0.58rem] md:text-[0.66rem] tracking-[0.46em] uppercase mb-7" style="color:#A2947B; font-family:'Inter',sans-serif;">Portfolio</p>
+          <h1 class="select-none" style="color:#221E18; font-family:'Noto Serif SC','Songti SC','SimSun',serif; font-weight:600;">
+            <span class="lang-cn block text-[3.2rem] md:text-[5rem] lg:text-[6rem] leading-[1.16]" style="letter-spacing:0.2em;">全泽同</span>
+            <span class="lang-en block text-[2.4rem] md:text-[3.8rem] lg:text-[4.6rem] leading-[1.1] italic" style="font-family:'Playfair Display',Georgia,serif;">Zetong Quan</span>
+          </h1>
+          <div class="flex items-center justify-center gap-4 my-7 md:my-8">
+            <span class="block w-14" style="height:1px; background:#D8CBB4;"></span>
+            <span class="w-1.5 h-1.5 rotate-45" style="background:#B8A074;"></span>
+            <span class="block w-14" style="height:1px; background:#D8CBB4;"></span>
           </div>
+          <p class="text-[0.85rem] md:text-[0.95rem]" style="color:#5F5748; line-height:2; font-family:'Noto Serif SC','Songti SC',serif;">
+            <span class="lang-cn">华中科技大学 · 会计学硕士<br>中南财经政法大学 · 会计学学士</span>
+            <span class="lang-en" style="font-family:'Inter',sans-serif;">HUST · Master in Accounting<br>ZUEL · Bachelor in Accounting</span>
+          </p>
+          <div class="mt-8 flex items-center justify-center gap-5 md:gap-7">
+            <span class="text-[0.6rem] tracking-[0.28em] uppercase" style="color:#A2947B; font-family:'Inter',sans-serif;">Finance</span>
+            <span class="w-1 h-1 rounded-full" style="background:#C8B795;"></span>
+            <span class="text-[0.6rem] tracking-[0.28em] uppercase" style="color:#A2947B; font-family:'Inter',sans-serif;">Data</span>
+            <span class="w-1 h-1 rounded-full" style="background:#C8B795;"></span>
+            <span class="text-[0.6rem] tracking-[0.28em] uppercase" style="color:#A2947B; font-family:'Inter',sans-serif;">AI</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-full max-w-5xl mx-auto px-8 md:px-12 pb-8 md:pb-10 relative z-10 flex justify-center hero-stagger">
+        <div id="hero-scroll" class="flex flex-col items-center gap-3 cursor-pointer hero-stagger" onclick="window.scrollTo({top: window.innerHeight, behavior: 'smooth'})">
+          <span class="text-[0.55rem] tracking-[0.36em] uppercase" style="color:#A2947B; font-family:'Inter',sans-serif;"><span class="lang-cn">向下滚动</span><span class="lang-en">Scroll</span></span>
+          <span class="flex items-center justify-center w-9 h-11 rounded-full" style="border:1px solid rgba(184,161,116,0.65);">
+            <i class="fas fa-chevron-down animate-bounce" style="color:#A88F62; font-size:0.9rem;"></i>
+          </span>
+        </div>
       </div>
   </section>
 
@@ -481,8 +478,8 @@
   <!-- 左侧主题切换按钮 -->
   <div class="hidden md:flex w-[160px] items-center">
     <button onclick="toggleTheme()" class="theme-btn flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-full font-bold text-[0.88rem] cursor-pointer transition-all">
-      <i id="theme-icon" class="fas fa-sun text-yellow-400 text-[1.05rem] transition-colors"></i> 
-      <span id="theme-text" class="lang-en">Light Mode</span><span id="theme-text-cn" class="lang-cn">浅色模式</span>
+      <i id="theme-icon" class="fas fa-moon text-indigo-500 text-[1.05rem] transition-colors"></i> 
+      <span id="theme-text" class="lang-en">Dark Mode</span><span id="theme-text-cn" class="lang-cn">深色模式</span>
     </button>
   </div>
 
@@ -563,8 +560,8 @@
           </a>
           <a href="proof.pdf" target="_blank" class="btn-secondary">
             <i class="fas fa-file-alt"></i>
-            <span class="lang-cn">证明材料</span>
-            <span class="lang-en">Certificates</span>
+            <span class="lang-cn">所有证明材料</span>
+            <span class="lang-en">All Certificates</span>
           </a>
         </div>
       </div>
@@ -588,7 +585,7 @@
                 <i class="fas fa-graduation-cap"></i> 扎实的学术与复合经历
               </h4>
               <p class="leading-relaxed text-gray-700 text-[0.95rem] text-justify">
-                我是<strong class="text-gray-900 text-base mx-1">全泽同</strong>，目前在<strong class="text-gray-900 mx-1">华中科技大学</strong>攻读会计学（全日制）硕士学位。本科毕业于<strong class="text-gray-900 mx-1">中南财经政法大学</strong>，成绩优异（3.9/4.0）。我拥有丰富的财务BP、审计及项目管理实习经验，曾在<strong class="text-gray-900 mx-1">苹果公司、美的集团、安永、立信</strong>等知名企业及机构实习。具备扎实的专业基础，已通过 <span class="bg-pink-50 text-pink-600 px-1.5 py-0.5 rounded font-semibold text-[0.85rem] border border-pink-100 mx-0.5 shadow-sm">CPA 5科</span> 及 <span class="bg-pink-50 text-pink-600 px-1.5 py-0.5 rounded font-semibold text-[0.85rem] border border-pink-100 mx-0.5 shadow-sm">ACCA</span>。
+                我是<strong class="text-gray-900 text-base mx-1">全泽同</strong>，目前在<strong class="text-gray-900 mx-1">华中科技大学</strong>攻读会计学（全日制）硕士学位。本科毕业于<strong class="text-gray-900 mx-1">中南财经政法大学</strong>，成绩优异（3.9/4.0）。我拥有丰富的财务BP、审计及项目管理实习经验，曾在<strong class="text-gray-900 mx-1">苹果公司、美的集团、安永、立信</strong>等知名企业及机构实习。具备扎实的专业基础，已通过 <span class="bg-pink-50 text-pink-600 px-1.5 py-0.5 rounded font-semibold text-[0.85rem] border border-pink-100 mx-0.5 shadow-sm">CPA 全科通过</span> 及 <span class="bg-pink-50 text-pink-600 px-1.5 py-0.5 rounded font-semibold text-[0.85rem] border border-pink-100 mx-0.5 shadow-sm">ACCA</span>。
               </p>
             </div>
             <div class="hover-move">
@@ -615,7 +612,7 @@
                 <i class="fas fa-graduation-cap"></i> Academic Background & Experience
               </h4>
               <p class="leading-relaxed text-gray-700 text-[0.95rem] text-justify">
-                I am <strong class="text-gray-900 text-base mx-1">Jayden Quan</strong>, currently pursuing a full-time Master's degree in Accounting at <strong class="text-gray-900 mx-1">HUST</strong>. I graduated from <strong class="text-gray-900 mx-1">ZUEL</strong> with an outstanding GPA of 3.9/4.0. I have gathered extensive internship experience in Financial BP, Auditing, and Project Management at renowned companies including <strong class="text-gray-900 mx-1">Apple Inc., Midea Group, EY, and BDO</strong>. Endowed with a solid foundation in finance, I have passed <span class="bg-pink-50 text-pink-600 px-1.5 py-0.5 rounded font-semibold text-[0.85rem] border border-pink-100 mx-0.5 shadow-sm">5/6 CPA subjects</span> and completed <span class="bg-pink-50 text-pink-600 px-1.5 py-0.5 rounded font-semibold text-[0.85rem] border border-pink-100 mx-0.5 shadow-sm">ACCA</span>.
+                I am <strong class="text-gray-900 text-base mx-1">Jayden Quan</strong>, currently pursuing a full-time Master's degree in Accounting at <strong class="text-gray-900 mx-1">HUST</strong>. I graduated from <strong class="text-gray-900 mx-1">ZUEL</strong> with an outstanding GPA of 3.9/4.0. I have gathered extensive internship experience in Financial BP, Auditing, and Project Management at renowned companies including <strong class="text-gray-900 mx-1">Apple Inc., Midea Group, EY, and BDO</strong>. Endowed with a solid foundation in finance, I have passed <span class="bg-pink-50 text-pink-600 px-1.5 py-0.5 rounded font-semibold text-[0.85rem] border border-pink-100 mx-0.5 shadow-sm">all six CPA Professional Stage subjects</span> and completed <span class="bg-pink-50 text-pink-600 px-1.5 py-0.5 rounded font-semibold text-[0.85rem] border border-pink-100 mx-0.5 shadow-sm">ACCA</span>.
               </p>
             </div>
             <div class="hover-move">
@@ -650,12 +647,14 @@
                   <span class="lang-cn">核心认证</span><span class="lang-en">Certifications</span>
                 </h4>
                 <div class="flex flex-wrap gap-2">
-                  <span class="px-2.5 py-1 bg-pink-50 text-pink-700 border border-pink-100 rounded-md text-[0.85rem] font-semibold shadow-sm">CPA (5/6)</span>
-                  <span class="px-2.5 py-1 bg-pink-50 text-pink-700 border border-pink-100 rounded-md text-[0.85rem] font-semibold shadow-sm">ACCA</span>
-                  <span class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium lang-cn">证券从业资格</span>
-                  <span class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium lang-cn">基金从业资格</span>
-                  <span class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium lang-en">Securities Cert.</span>
-                  <span class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium lang-en">Fund Cert.</span>
+                  <a href="proofs/cpa.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 bg-pink-50 text-pink-700 border border-pink-100 rounded-md text-[0.85rem] font-semibold shadow-sm lang-cn hover:underline underline-offset-4 decoration-2 transition">CPA 专业阶段全科合格<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+                  <a href="proofs/cpa.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 bg-pink-50 text-pink-700 border border-pink-100 rounded-md text-[0.85rem] font-semibold shadow-sm lang-en hover:underline underline-offset-4 decoration-2 transition">CPA - All Subjects Passed<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+                  <a href="proofs/acca.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 bg-pink-50 text-pink-700 border border-pink-100 rounded-md text-[0.85rem] font-semibold shadow-sm lang-cn hover:underline underline-offset-4 decoration-2 transition">ACCA<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+                  <a href="proofs/acca.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 bg-pink-50 text-pink-700 border border-pink-100 rounded-md text-[0.85rem] font-semibold shadow-sm lang-en hover:underline underline-offset-4 decoration-2 transition">ACCA (Member)<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+                  <a href="proofs/securities.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium lang-cn hover:underline underline-offset-4 decoration-2 transition">证券从业资格<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+                  <a href="proofs/fund.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium lang-cn hover:underline underline-offset-4 decoration-2 transition">基金从业资格<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+                  <a href="proofs/securities.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium lang-en hover:underline underline-offset-4 decoration-2 transition">Securities Cert.<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+                  <a href="proofs/fund.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium lang-en hover:underline underline-offset-4 decoration-2 transition">Fund Cert.<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
                 </div>
               </div>
               <div class="hover-move">
@@ -664,10 +663,10 @@
                   <span class="lang-cn">语言水平</span><span class="lang-en">Language</span>
                 </h4>
                 <div class="flex flex-wrap gap-2">
-                  <span class="px-2.5 py-1 bg-blue-50 text-blue-700 border border-blue-100 rounded-md text-[0.85rem] font-semibold shadow-sm lang-cn">英语六级 (612)</span>
-                  <span class="px-2.5 py-1 bg-blue-50 text-blue-700 border border-blue-100 rounded-md text-[0.85rem] font-semibold shadow-sm lang-cn">英语四级 (620)</span>
-                  <span class="px-2.5 py-1 bg-blue-50 text-blue-700 border border-blue-100 rounded-md text-[0.85rem] font-semibold shadow-sm lang-en">CET-6 (612)</span>
-                  <span class="px-2.5 py-1 bg-blue-50 text-blue-700 border border-blue-100 rounded-md text-[0.85rem] font-semibold shadow-sm lang-en">CET-4 (620)</span>
+                  <a href="proofs/cet6.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 bg-blue-50 text-blue-700 border border-blue-100 rounded-md text-[0.85rem] font-semibold shadow-sm lang-cn hover:underline underline-offset-4 decoration-2 transition">英语六级 (612)<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+                  <a href="proofs/cet4.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 bg-blue-50 text-blue-700 border border-blue-100 rounded-md text-[0.85rem] font-semibold shadow-sm lang-cn hover:underline underline-offset-4 decoration-2 transition">英语四级 (620)<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+                  <a href="proofs/cet6.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 bg-blue-50 text-blue-700 border border-blue-100 rounded-md text-[0.85rem] font-semibold shadow-sm lang-en hover:underline underline-offset-4 decoration-2 transition">CET-6 (612)<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+                  <a href="proofs/cet4.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 bg-blue-50 text-blue-700 border border-blue-100 rounded-md text-[0.85rem] font-semibold shadow-sm lang-en hover:underline underline-offset-4 decoration-2 transition">CET-4 (620)<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
                 </div>
               </div>
               <div class="hover-move">
@@ -676,18 +675,22 @@
                   <span class="lang-cn">荣誉奖项</span><span class="lang-en">Honors & Awards</span>
                 </h4>
                 <div class="flex flex-wrap gap-2 lang-cn">
-                  <span class="px-2.5 py-1 bg-yellow-50 text-yellow-700 border border-yellow-100 rounded-md text-[0.85rem] font-semibold shadow-sm">国家级奖学金</span>
-                  <span class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium">一等奖学金</span>
-                  <span class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium">优秀学生干部</span>
-                  <span class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium">优秀毕业生</span>
-                  <span class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium">优秀党员</span>
+                  <a href="proofs/national_scholarship.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 bg-yellow-50 text-yellow-700 border border-yellow-100 rounded-md text-[0.85rem] font-semibold shadow-sm hover:underline underline-offset-4 decoration-2 transition">国家奖学金<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+                  <a href="proofs/scholarships_all.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium hover:underline underline-offset-4 decoration-2 transition">一等奖学金<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+                  <a href="proofs/outstanding_students.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium hover:underline underline-offset-4 decoration-2 transition">优秀学生<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+                  <a href="proofs/outstanding_leader.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium hover:underline underline-offset-4 decoration-2 transition">优秀学生干部<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+                  <a href="proofs/outstanding_graduate.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium hover:underline underline-offset-4 decoration-2 transition">优秀毕业生<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+                  <a href="proofs/outstanding_cpc.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium hover:underline underline-offset-4 decoration-2 transition">优秀共产党员<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+                  <a href="proofs/outstanding_league.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium hover:underline underline-offset-4 decoration-2 transition">优秀共青团员<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
                 </div>
                 <div class="flex flex-wrap gap-2 lang-en">
-                  <span class="px-2.5 py-1 bg-yellow-50 text-yellow-700 border border-yellow-100 rounded-md text-[0.85rem] font-semibold shadow-sm">National Scholarship</span>
-                  <span class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium">First-class Scholarship</span>
-                  <span class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium">Outstanding Leader</span>
-                  <span class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium">Outstanding Grad</span>
-                  <span class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium">Excellent CPC</span>
+                  <a href="proofs/national_scholarship.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 bg-yellow-50 text-yellow-700 border border-yellow-100 rounded-md text-[0.85rem] font-semibold shadow-sm hover:underline underline-offset-4 decoration-2 transition">National Scholarship<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+                  <a href="proofs/scholarships_all.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium hover:underline underline-offset-4 decoration-2 transition">First-class Scholarship<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+                  <a href="proofs/outstanding_students.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium hover:underline underline-offset-4 decoration-2 transition">Outstanding Student<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+                  <a href="proofs/outstanding_leader.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium hover:underline underline-offset-4 decoration-2 transition">Outstanding Leader<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+                  <a href="proofs/outstanding_graduate.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium hover:underline underline-offset-4 decoration-2 transition">Outstanding Grad<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+                  <a href="proofs/outstanding_cpc.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium hover:underline underline-offset-4 decoration-2 transition">Outstanding CPC Member<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+                  <a href="proofs/outstanding_league.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 bg-gray-50 text-gray-700 border border-gray-200 rounded-md text-[0.85rem] font-medium hover:underline underline-offset-4 decoration-2 transition">Outstanding League Member<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
                 </div>
               </div>
             </div>
@@ -712,6 +715,8 @@
                   <span class="skill-tag">Numpy</span>
                   <span class="skill-tag"><i class="fas fa-chart-pie text-pink-500"></i> Tableau</span>
                   <span class="skill-tag"><i class="fas fa-chart-bar text-yellow-600"></i> PowerBI</span>
+                  <span class="skill-tag">Dataiku</span>
+                  <span class="skill-tag">Web Scraping</span>
                 </div>
               </div>
               <div class="hover-move">
@@ -727,6 +732,7 @@
                   <span class="skill-tag">ChatGPT/Gemini</span>
                   <span class="skill-tag">Codex/Claude Code</span>
                   <span class="skill-tag">Skill/Harness Engineering</span>
+                  <span class="skill-tag">MS Office</span>
                 </div>
               </div>
             </div>
@@ -750,8 +756,8 @@
           <div class="flex-1 w-full min-w-0">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-2">
               <h3 class="font-bold text-lg md:text-xl text-gray-900 hover-move flex flex-wrap items-center gap-2">
-                <span class="lang-cn truncate">华中科技大学</span>
-                <span class="lang-en truncate">Huazhong Univ. of Science and Technology</span>
+                <a href="proofs/edu_hust.pdf" target="_blank" rel="noopener" class="lang-cn hover:underline underline-offset-4 decoration-2 transition">华中科技大学<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+                <a href="proofs/edu_hust.pdf" target="_blank" rel="noopener" class="lang-en hover:underline underline-offset-4 decoration-2 transition">Huazhong Univ. of Science and Technology<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
                 <span class="bg-[#EC707D] text-white text-[0.7rem] md:text-xs px-2 py-0.5 rounded-md font-normal tracking-wide shadow-sm shrink-0">985</span>
                 <span class="bg-[#6C95B5] text-white text-[0.7rem] md:text-xs px-2 py-0.5 rounded-md font-normal tracking-wide shadow-sm shrink-0">211</span>
                 <span class="bg-gray-100 text-gray-600 border border-gray-200 text-[0.7rem] md:text-xs px-2 py-0.5 rounded-md font-normal tracking-wide shrink-0 lang-cn">双一流</span>
@@ -763,8 +769,8 @@
               <span class="lang-en">School of Management - Accounting</span>
             </p>
             <div class="text-[0.92rem] text-gray-600 leading-relaxed hover-move space-y-1.5">
-              <p><i class="fas fa-star text-pink-400 w-5 text-center"></i> <strong><span class="lang-cn">成绩排名：</span><span class="lang-en">GPA: </span></strong>3.9/4.0</p>
-              <p><i class="fas fa-user-shield text-blue-400 w-5 text-center"></i> <strong><span class="lang-cn">校园职务：</span><span class="lang-en">Role: </span></strong><span class="lang-cn">学生党支部组织委员</span><span class="lang-en">Org. Member of Student Party Branch</span></p>
+              <p><i class="fas fa-star text-pink-400 w-5 text-center"></i> <strong><span class="lang-cn">成绩排名：</span><span class="lang-en">GPA: </span></strong><a href="proofs/grades_hust.pdf" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-2 transition">3.9/4.0<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a></p>
+              <p><i class="fas fa-user-shield text-blue-400 w-5 text-center"></i> <strong><span class="lang-cn">校园职务：</span><span class="lang-en">Role: </span></strong><a href="proofs/role_hust_party.pdf" target="_blank" rel="noopener" class="lang-cn hover:underline underline-offset-4 decoration-2 transition">学生党支部组织委员<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a><a href="proofs/role_hust_party.pdf" target="_blank" rel="noopener" class="lang-en hover:underline underline-offset-4 decoration-2 transition">Org. Member of Student Party Branch<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a></p>
             </div>
           </div>
         </div>
@@ -777,8 +783,8 @@
           <div class="flex-1 w-full min-w-0">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-2">
               <h3 class="font-bold text-lg md:text-xl text-gray-900 hover-move flex flex-wrap items-center gap-2">
-                <span class="lang-cn truncate">中南财经政法大学</span>
-                <span class="lang-en truncate">Zhongnan Univ. of Economics and Law</span>
+                <a href="proofs/edu_zuel.pdf" target="_blank" rel="noopener" class="lang-cn hover:underline underline-offset-4 decoration-2 transition">中南财经政法大学<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+                <a href="proofs/edu_zuel.pdf" target="_blank" rel="noopener" class="lang-en hover:underline underline-offset-4 decoration-2 transition">Zhongnan Univ. of Economics and Law<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
                 <span class="bg-[#6C95B5] text-white text-[0.7rem] md:text-xs px-2 py-0.5 rounded-md font-normal tracking-wide shadow-sm shrink-0">211</span>
                 <span class="bg-gray-100 text-gray-600 border border-gray-200 text-[0.7rem] md:text-xs px-2 py-0.5 rounded-md font-normal tracking-wide shrink-0 lang-cn">双一流</span>
               </h3>
@@ -789,8 +795,8 @@
               <span class="lang-en">School of Accounting - Accounting</span>
             </p>
             <div class="text-[0.92rem] text-gray-600 leading-relaxed hover-move space-y-1.5">
-              <p><i class="fas fa-star text-pink-400 w-5 text-center"></i> <strong><span class="lang-cn">成绩排名：</span><span class="lang-en">GPA: </span></strong>3.9/4.0 (<span class="lang-cn">第二名</span><span class="lang-en">Rank: 2nd</span>)</p>
-              <p><i class="fas fa-user-shield text-blue-400 w-5 text-center"></i> <strong><span class="lang-cn">校园职务：</span><span class="lang-en">Role: </span></strong><span class="lang-cn">团支部书记、学生党支部组织委员</span><span class="lang-en">Youth League Branch Secretary, Org. Member of Student Party Branch</span></p>
+              <p><i class="fas fa-star text-pink-400 w-5 text-center"></i> <strong><span class="lang-cn">成绩排名：</span><span class="lang-en">GPA: </span></strong><a href="proofs/grades_zuel.pdf" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-2 transition">3.9/4.0 (<span class="lang-cn">第二名</span><span class="lang-en">Rank: 2nd</span>)<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a></p>
+              <p><i class="fas fa-user-shield text-blue-400 w-5 text-center"></i> <strong><span class="lang-cn">校园职务：</span><span class="lang-en">Role: </span></strong><a href="proofs/role_zuel_league.pdf" target="_blank" rel="noopener" class="lang-cn hover:underline underline-offset-4 decoration-2 transition">团支部书记<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a><span class="lang-cn">、</span><a href="proofs/role_zuel_party.pdf" target="_blank" rel="noopener" class="lang-cn hover:underline underline-offset-4 decoration-2 transition">学生党支部组织委员<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a><a href="proofs/role_zuel_league.pdf" target="_blank" rel="noopener" class="lang-en hover:underline underline-offset-4 decoration-2 transition">Youth League Branch Secretary<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a><span class="lang-en">, </span><a href="proofs/role_zuel_party.pdf" target="_blank" rel="noopener" class="lang-en hover:underline underline-offset-4 decoration-2 transition">Org. Member of Student Party Branch<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a></p>
             </div>
           </div>
         </div>
@@ -857,14 +863,14 @@
         <div class="glass-card p-7 mb-6 pl-8">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-2">
             <h3 class="font-bold text-lg text-gray-900 hover-move mb-0">
-              <span class="lang-cn">苹果公司 · 上海</span>
-              <span class="lang-en">Apple (China) Co., Ltd.</span>
+              <a href="proofs/intern_apple.pdf" target="_blank" rel="noopener" class="lang-cn hover:underline underline-offset-4 decoration-2 transition">苹果公司 · 上海<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+              <a href="proofs/intern_apple.pdf" target="_blank" rel="noopener" class="lang-en hover:underline underline-offset-4 decoration-2 transition">Apple (China) Co., Ltd.<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
             </h3>
             <div class="date-badge shrink-0 ml-auto">2026.02-2026.06</div>
           </div>
           <p class="text-sm text-gray-600 mb-5 hover-move border-b border-gray-100/50 pb-3">
             <strong class="lang-cn text-pink-500">财务数字化实习生</strong><strong class="lang-en text-pink-500">Financial Digitalization Intern</strong>
-            <span class="lang-cn"> | O2C (订单到现金) 团队</span><span class="lang-en"> | O2C (Order-to-Cash) Team</span>
+            <span class="lang-cn"> | Apple 全球商业财务团队</span><span class="lang-en"> | Global Business Finance Team</span>
           </p>
           
           <div class="text-[0.92rem] md:text-[0.95rem] space-y-3.5 lang-cn">
@@ -925,14 +931,14 @@
         <div class="glass-card p-7 mb-6 pl-8">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-2">
             <h3 class="font-bold text-lg text-gray-900 hover-move mb-0">
-              <span class="lang-cn">美的集团 · 上海</span>
-              <span class="lang-en">Midea Group (Shanghai) Co., Ltd.</span>
+              <a href="proofs/intern_midea.pdf" target="_blank" rel="noopener" class="lang-cn hover:underline underline-offset-4 decoration-2 transition">美的集团 · 上海<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+              <a href="proofs/intern_midea.pdf" target="_blank" rel="noopener" class="lang-en hover:underline underline-offset-4 decoration-2 transition">Midea Group (Shanghai) Co., Ltd.<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
             </h3>
             <div class="date-badge shrink-0 ml-auto">2025.06-2025.10</div>
           </div>
           <p class="text-sm text-gray-600 mb-5 hover-move border-b border-gray-100/50 pb-3">
             <strong class="lang-cn text-pink-500">财务BP实习生</strong><strong class="lang-en text-pink-500">Financial BP Intern</strong>
-            <span class="lang-cn"> | 库卡汽车自动化事业部</span><span class="lang-en"> | KUKA Robotics Automation Div.</span>
+            <span class="lang-cn"> | 美的集团 · 汽车自动化事业部</span><span class="lang-en"> | Midea Group · Automotive Automation Div.</span>
           </p>
           
           <div class="text-[0.92rem] md:text-[0.95rem] space-y-3.5 lang-cn">
@@ -993,8 +999,8 @@
         <div class="glass-card p-7 mb-6 pl-8">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-2">
             <h3 class="font-bold text-lg text-gray-900 hover-move mb-0">
-              <span class="lang-cn">安永华明会计师事务所 · 深圳</span>
-              <span class="lang-en">Ernst & Young Hua Ming LLP (Shenzhen Branch)</span>
+              <a href="proofs/intern_ey.pdf" target="_blank" rel="noopener" class="lang-cn hover:underline underline-offset-4 decoration-2 transition">安永华明会计师事务所 · 深圳<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+              <a href="proofs/intern_ey.pdf" target="_blank" rel="noopener" class="lang-en hover:underline underline-offset-4 decoration-2 transition">Ernst & Young Hua Ming LLP (Shenzhen Branch)<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
             </h3>
             <div class="date-badge shrink-0 ml-auto">2023.12-2024.04</div>
           </div>
@@ -1052,7 +1058,7 @@
               <span class="lang-cn">立信会计师事务所 · 武汉</span>
               <span class="lang-en">BDO China Shu Lun Pan CPAs LLP (Wuhan)</span>
             </h3>
-            <div class="date-badge shrink-0 ml-auto">2022.12-2023.04</div>
+            <div class="date-badge shrink-0 ml-auto">2022.12-2023.03</div>
           </div>
           <p class="text-sm text-gray-600 mb-5 hover-move border-b border-gray-100/50 pb-3">
             <strong class="lang-cn text-gray-700">审计组实习生</strong><strong class="lang-en text-gray-700">Audit Intern</strong>
@@ -1102,8 +1108,8 @@
         <div class="glass-card p-7 mb-6 pl-8">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-2">
             <h3 class="font-bold text-lg text-gray-900 hover-move mb-0">
-              <span class="lang-cn">大学生创新创业训练项目</span>
-              <span class="lang-en">National Innovation & Entrepreneurship Training Program</span>
+              <a href="proofs/project_dachuang.pdf" target="_blank" rel="noopener" class="lang-cn hover:underline underline-offset-4 decoration-2 transition">大学生创新创业训练项目<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
+              <a href="proofs/project_dachuang.pdf" target="_blank" rel="noopener" class="lang-en hover:underline underline-offset-4 decoration-2 transition">National Innovation & Entrepreneurship Training Program<i class="fas fa-external-link-alt text-[0.7em] opacity-50 ml-1"></i></a>
             </h3>
             <div class="date-badge shrink-0 ml-auto">2021.12-2023.06</div>
           </div>
@@ -1283,9 +1289,9 @@ function toggleTheme() {
       blob2.style.transform = `translate(${-ratio * 20}vw, ${-ratio * 20}vh) scale(${1 + ratio * 0.2})`;
       blob3.style.transform = `translate(${ratio * 10}vw, ${-ratio * 30}vh) scale(${1 + ratio * 0.4})`;
 
-      blob1.style.filter = `blur(90px) hue-rotate(${ratio * 120}deg)`;
-      blob2.style.filter = `blur(110px) hue-rotate(${ratio * 90}deg)`;
-      blob3.style.filter = `blur(100px) hue-rotate(${ratio * 150}deg)`;
+      blob1.style.filter = `blur(75px) hue-rotate(${ratio * 180}deg)`;
+      blob2.style.filter = `blur(85px) hue-rotate(${ratio * 150}deg)`;
+      blob3.style.filter = `blur(80px) hue-rotate(${ratio * 200}deg)`;
     });
 
     // 2. 苹果风 Scroll Reveal 进场动画
@@ -1339,20 +1345,20 @@ function toggleTheme() {
         const heroParticles = [];
         
         // 生成流星
-        for (let i = 0; i < 40; i++) {
+        for (let i = 0; i < 55; i++) {
             heroParticles.push({
                 x: Math.random() * hWidth * 1.5,
                 y: Math.random() * hHeight,
                 length: Math.random() * 80 + 20, 
                 speed: Math.random() * 2 + 1.5,
                 angle: Math.PI / 4, 
-                opacity: Math.random() * 0.5 + 0.2 
+                opacity: Math.random() * 0.45 + 0.3 
             });
         }
         
         function drawHeroParticles() {
-            const pColor = '255, 255, 255'; 
-            heroCanvas.style.mixBlendMode = 'screen';
+            const pColor = '139, 122, 190'; 
+            heroCanvas.style.mixBlendMode = 'normal';
             
             hCtx.clearRect(0, 0, hWidth, hHeight);
             heroParticles.forEach(p => {
@@ -1383,7 +1389,7 @@ function toggleTheme() {
             });
             requestAnimationFrame(drawHeroParticles);
         }
-        drawHeroParticles();
+        // drawHeroParticles(); // 极简杂志风：不启用流星特效
         
         window.addEventListener('resize', () => {
             hWidth = heroCanvas.width = window.innerWidth;
@@ -1399,17 +1405,17 @@ function toggleTheme() {
     let height = canvas.height = window.innerHeight;
     const particles = [];
     
-    const particleCount = 70; 
+    const particleCount = 110; 
     for (let i = 0; i < particleCount; i++) {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        baseR: Math.random() * 4 + 2, 
+        baseR: Math.random() * 5 + 2.5, 
         phase: Math.random() * Math.PI * 2,
         phaseSpeed: Math.random() * 0.015 + 0.005,
-        dx: (Math.random() - 0.5) * 0.25, 
-        dy: (Math.random() - 0.5) * 0.25,
-        baseOpacity: Math.random() * 0.25 + 0.15 
+        dx: (Math.random() - 0.5) * 0.36, 
+        dy: (Math.random() - 0.5) * 0.36,
+        baseOpacity: Math.random() * 0.32 + 0.28 
       });
     }
     
@@ -1427,9 +1433,9 @@ function toggleTheme() {
         let distToCenter = Math.abs(p.x - centerX);
         let alphaMult = 1;
         if (distToCenter < contentHalfWidth + 20) {
-            alphaMult = 0.05; // 完全在卡片后面时变暗
-        } else if (distToCenter < contentHalfWidth + 120) {
-            alphaMult = 0.05 + 0.95 * ((distToCenter - (contentHalfWidth + 20)) / 100); // 边缘平滑过渡
+            alphaMult = 0.12; // 完全在卡片后面时变暗
+        } else if (distToCenter < contentHalfWidth + 140) {
+            alphaMult = 0.12 + 0.88 * ((distToCenter - (contentHalfWidth + 20)) / 120); // 边缘平滑过渡
         }
 
         const currentR = p.baseR * (1 + 0.5 * Math.sin(p.phase));
@@ -1438,9 +1444,9 @@ function toggleTheme() {
         ctx.beginPath();
         ctx.arc(p.x, p.y, Math.max(0, currentR), 0, Math.PI * 2);
         
-        ctx.fillStyle = `rgba(255, 255, 255, ${Math.max(0, currentOpacity)})`;
-        ctx.shadowBlur = 25;
-        ctx.shadowColor = `rgba(255, 255, 255, ${Math.max(0, currentOpacity)})`;
+        ctx.fillStyle = `rgba(139, 122, 190, ${Math.max(0, currentOpacity)})`;
+        ctx.shadowBlur = 20;
+        ctx.shadowColor = `rgba(139, 122, 190, ${Math.max(0, currentOpacity)})`;
         
         ctx.fill();
         ctx.shadowBlur = 0;
